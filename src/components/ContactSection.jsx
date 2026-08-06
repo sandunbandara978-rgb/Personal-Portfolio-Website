@@ -56,7 +56,50 @@ const inputClass = 'w-full bg-[#F8F8F8] border border-gray-200 rounded-xl px-4 p
 
 export default function ContactSection() {
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setErrorMsg('');
+
+    try {
+      // Direct real email dispatch via FormSubmit API to sandunbandara978@gmail.com
+      const res = await fetch('https://formsubmit.co/ajax/sandunbandara978@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New Portfolio Message from ${formState.name}: ${formState.subject || 'Inquiry'}`,
+          _captcha: 'false',
+          _template: 'table',
+          Name: formState.name,
+          Email: formState.email,
+          Subject: formState.subject || 'General Inquiry',
+          Message: formState.message,
+        }),
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        setFormState({ name: '', email: '', subject: '', message: '' });
+      } else {
+        // Fallback to mailto link if API response requires initial confirmation
+        window.location.href = `mailto:sandunbandara978@gmail.com?subject=${encodeURIComponent(formState.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`)}`;
+        setSubmitted(true);
+      }
+    } catch (err) {
+      // Fallback native mailto link
+      window.location.href = `mailto:sandunbandara978@gmail.com?subject=${encodeURIComponent(formState.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`)}`;
+      setSubmitted(true);
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <section id="contact" className="py-32 bg-white relative overflow-hidden">
@@ -65,12 +108,13 @@ export default function ContactSection() {
         <div className="text-center mb-16 max-w-2xl mx-auto">
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-xs font-bold tracking-[0.2em] uppercase text-[#0066FF] mb-3 block">Get In Touch</motion.span>
           <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-headline text-[#0A0A0A] mb-4">
-            Let's connect &<br /><span className="gradient-text">collaborate.</span>
+            Send an email directly to<br /><span className="gradient-text">sandunbandara978@gmail.com</span>
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-gray-500 text-subhead">
-            Open to internships, software engineering opportunities, and tech collaborations.
+            Messages submitted below will be delivered directly to my email inbox.
           </motion.p>
         </div>
+
         <div className="grid lg:grid-cols-5 gap-12 items-start">
           <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-2 space-y-3.5">
             {contactMethods.map((method) => (
@@ -83,45 +127,70 @@ export default function ContactSection() {
                 <svg className="w-4 h-4 text-gray-300 ml-auto flex-shrink-0 group-hover:text-[#0066FF] group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </a>
             ))}
+
             <div className="mt-6 p-5 rounded-2xl bg-gradient-to-br from-[#0066FF]/5 to-[#0066FF]/10 border border-[#0066FF]/15">
               <div className="flex items-center gap-2 mb-2">
                 <span className="relative flex h-2.5 w-2.5"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" /></span>
-                <span className="text-sm font-bold text-emerald-600">Open to Opportunities</span>
+                <span className="text-sm font-bold text-emerald-600">Direct Email Forwarding</span>
               </div>
-              <p className="text-xs text-gray-500 leading-relaxed">BICT (Hons) Undergraduate student at University of Vavuniya. Actively seeking Software Engineering Internships and Graduate Opportunities.</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Form responses are automatically delivered to <span className="font-semibold text-gray-700">sandunbandara978@gmail.com</span>. Expect a response within 24 hours.</p>
             </div>
           </motion.div>
+
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} className="lg:col-span-3">
             {submitted ? (
-              <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="h-full flex flex-col items-center justify-center text-center py-16 bg-[#FAFAFA] rounded-3xl border border-gray-100">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl mb-4">✓</div>
-                <h3 className="font-bold text-xl text-[#0A0A0A] mb-2">Message sent!</h3>
-                <p className="text-gray-500 text-sm max-w-xs">Thank you for reaching out. I'll get back to you soon.</p>
-                <button onClick={() => setSubmitted(false)} className="mt-6 text-sm text-[#0066FF] font-semibold hover:underline">Send another message</button>
+              <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="h-full flex flex-col items-center justify-center text-center py-16 bg-[#FAFAFA] rounded-3xl border border-gray-100 p-8">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-4 border border-emerald-200">✓</div>
+                <h3 className="font-bold text-xl text-[#0A0A0A] mb-2">Email Sent to Sandun!</h3>
+                <p className="text-gray-500 text-sm max-w-xs mb-6">Your message has been dispatched to <strong>sandunbandara978@gmail.com</strong>. Sandun will get back to you shortly.</p>
+                <button onClick={() => setSubmitted(false)} className="text-xs text-[#0066FF] font-bold uppercase tracking-wider hover:underline">Send another email</button>
               </motion.div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="bg-[#FAFAFA] rounded-3xl p-8 border border-gray-100 space-y-4">
+              <form onSubmit={handleSubmit} className="bg-[#FAFAFA] rounded-3xl p-8 border border-gray-100 space-y-4 shadow-sm">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-name">Name</label>
-                    <input id="contact-name" type="text" required placeholder="Your full name" className={inputClass} value={formState.name} onChange={(e) => setFormState({ ...formState, name: e.target.value })} />
+                    <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-name">Your Name</label>
+                    <input id="contact-name" type="text" required placeholder="John Doe" className={inputClass} value={formState.name} onChange={(e) => setFormState({ ...formState, name: e.target.value })} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-email">Email</label>
-                    <input id="contact-email" type="email" required placeholder="your@email.com" className={inputClass} value={formState.email} onChange={(e) => setFormState({ ...formState, email: e.target.value })} />
+                    <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-email">Your Email Address</label>
+                    <input id="contact-email" type="email" required placeholder="john@example.com" className={inputClass} value={formState.email} onChange={(e) => setFormState({ ...formState, email: e.target.value })} />
                   </div>
                 </div>
+
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-subject">Subject</label>
-                  <input id="contact-subject" type="text" placeholder="Internship, project, etc." className={inputClass} value={formState.subject} onChange={(e) => setFormState({ ...formState, subject: e.target.value })} />
+                  <input id="contact-subject" type="text" placeholder="Software Engineering Internship / Project Inquiry" className={inputClass} value={formState.subject} onChange={(e) => setFormState({ ...formState, subject: e.target.value })} />
                 </div>
+
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 mb-1.5" htmlFor="contact-message">Message</label>
-                  <textarea id="contact-message" rows={5} required placeholder="Hi Sandun, I'd like to get in touch regarding..." className={`${inputClass} resize-none`} value={formState.message} onChange={(e) => setFormState({ ...formState, message: e.target.value })} />
+                  <textarea id="contact-message" rows={5} required placeholder="Hi Sandun, I came across your portfolio and would like to connect regarding..." className={`${inputClass} resize-none`} value={formState.message} onChange={(e) => setFormState({ ...formState, message: e.target.value })} />
                 </div>
-                <button id="contact-submit" type="submit" className="btn-primary w-full bg-[#0A0A0A] text-white font-semibold py-3.5 rounded-xl hover:bg-[#0066FF] transition-all duration-300 text-sm flex items-center justify-center gap-2 shadow-lg">
-                  Send Message
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+
+                {errorMsg && (
+                  <p className="text-xs text-red-500 font-medium">{errorMsg}</p>
+                )}
+
+                <button
+                  id="contact-submit"
+                  type="submit"
+                  disabled={sending}
+                  className="btn-primary w-full bg-[#0A0A0A] text-white font-semibold py-3.5 rounded-xl hover:bg-[#0066FF] transition-all duration-300 text-sm flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+                >
+                  {sending ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <span>Sending to sandunbandara978@gmail.com...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Email to sandunbandara978@gmail.com</span>
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                      </svg>
+                    </>
+                  )}
                 </button>
               </form>
             )}

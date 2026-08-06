@@ -156,15 +156,18 @@ export default function WorkSection() {
               transition={{ delay: i * 0.08, duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 hover:border-transparent hover:shadow-2xl transition-all duration-500 group flex flex-col justify-between"
             >
-              {/* Project Image Photograph */}
+              {/* Project Image Photograph with Resilient Fallback */}
               <div className="relative aspect-[16/10] overflow-hidden bg-gray-100 border-b border-gray-100">
                 <img
                   src={project.image}
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                  }}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute top-3 right-3">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="absolute top-3 right-3 z-10">
                   <span
                     className="inline-block px-3 py-1 rounded-full text-[11px] font-bold shadow-sm backdrop-blur-md"
                     style={{ backgroundColor: `${project.bg}`, color: project.color }}
