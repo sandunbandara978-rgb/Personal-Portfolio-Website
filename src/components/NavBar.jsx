@@ -1,7 +1,7 @@
 import { motion, useScroll } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
-const navLinks = ['Work', 'About', 'Skills', 'Contact'];
+const navLinks = ['Work', 'About', 'Skills', 'Certifications', 'Contact'];
 
 export default function NavBar({ dark }) {
   const [scrolled, setScrolled] = useState(false);
@@ -37,10 +37,16 @@ export default function NavBar({ dark }) {
             <span className="font-black text-sm tracking-tight text-white">S</span>
           </div>
           <div className="flex flex-col">
-            <span className={`font-semibold tracking-tight text-sm leading-none ${logoColor}`}>
-              Sandun<span className="text-[#0066FF]">.</span>
-            </span>
-            <span className="text-[10px] font-medium text-gray-400">BICT (Hons) Undergrad</span>
+            <div className="flex items-center gap-2">
+              <span className={`font-semibold tracking-tight text-sm leading-none ${logoColor}`}>
+                Sandun<span className="text-[#0066FF]">.</span>
+              </span>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+            </div>
+            <span className="text-[10px] font-medium text-gray-400">BICT (Hons) Undergrad • Open for Hire</span>
           </div>
         </motion.a>
 
@@ -72,9 +78,9 @@ export default function NavBar({ dark }) {
         >
           <a
             href="mailto:sandunbandara978@gmail.com"
-            className="btn-primary inline-flex items-center gap-2 bg-[#0A0A0A] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#0066FF] transition-colors duration-300 shadow-sm"
+            className="btn-primary inline-flex items-center gap-2 bg-[#0066FF] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-blue-700 transition-colors duration-300 shadow-sm"
           >
-            <span>Get in Touch</span>
+            <span>Hire Me</span>
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -113,9 +119,9 @@ export default function NavBar({ dark }) {
           ))}
           <a
             href="mailto:sandunbandara978@gmail.com"
-            className="mt-4 inline-flex items-center gap-2 bg-[#0A0A0A] text-white text-sm font-semibold px-5 py-2.5 rounded-full"
+            className="mt-4 inline-flex items-center gap-2 bg-[#0066FF] text-white text-sm font-semibold px-5 py-2.5 rounded-full"
           >
-            Get in Touch
+            Hire Me (Send Offer)
           </a>
         </motion.div>
       )}

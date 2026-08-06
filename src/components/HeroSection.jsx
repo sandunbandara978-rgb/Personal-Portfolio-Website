@@ -42,14 +42,22 @@ export default function HeroSection() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-tr from-blue-100/40 via-purple-50/30 to-transparent blur-3xl rounded-full pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12 w-full z-10 my-auto">
+        {/* Open to Internships & Jobs Badge */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="flex justify-center md:justify-start mb-8"
+          className="flex justify-center md:justify-start mb-8 flex-wrap gap-2"
         >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 shadow-sm text-xs font-bold text-emerald-700">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>Open for Software Engineering Internships & Entry-Level Jobs</span>
+          </div>
+
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-gray-200/80 shadow-sm text-xs font-semibold text-gray-700">
-            <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
             <span>BICT (Hons) Undergraduate @ University of Vavuniya</span>
           </div>
         </motion.div>
@@ -91,9 +99,9 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65, duration: 0.7 }}
-              className="text-subhead text-gray-500 max-w-xl mb-8 leading-relaxed font-normal"
+              className="text-subhead text-gray-600 max-w-xl mb-8 leading-relaxed font-normal"
             >
-              Hi, I'm <span className="font-semibold text-[#0A0A0A]">Sandun Bandara</span>. Bachelor of Information and Communication Technology (BICT Hons) Undergraduate at University of Vavuniya, passionate about full-stack web engineering & modern UI/UX design.
+              Hi, I'm <span className="font-semibold text-[#0A0A0A]">Sandun Bandara</span> — Bachelor of Information and Communication Technology (BICT Hons) Undergraduate at University of Vavuniya. Actively seeking <span className="font-bold text-[#0066FF]">Software Engineering Internships & Full-Time Software Roles</span>.
             </motion.p>
 
             <motion.div
@@ -103,22 +111,20 @@ export default function HeroSection() {
               className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-10"
             >
               <a
-                href="#work"
-                className="btn-primary inline-flex items-center gap-2.5 bg-[#0A0A0A] text-white text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-[#0066FF] transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-[#0066FF]/20"
+                href="#contact"
+                className="btn-primary inline-flex items-center gap-2.5 bg-[#0066FF] text-white text-sm font-bold px-7 py-3.5 rounded-full hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-[#0066FF]/25"
               >
-                <span>View Projects</span>
+                <span>Hire Me / Send Internship Offer</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
 
               <a
-                href="https://github.com/sandunbandara978-rgb"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#work"
                 className="inline-flex items-center gap-2 bg-white text-[#0A0A0A] text-sm font-semibold px-7 py-3.5 rounded-full border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-all duration-300 shadow-sm"
               >
-                GitHub Profile
+                View Projects
               </a>
             </motion.div>
 
@@ -153,10 +159,10 @@ export default function HeroSection() {
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
           {[
+            { value: 'Open For Hire', label: 'Internships & Full-Time Jobs' },
             { value: 'BICT (Hons)', label: 'Univ. of Vavuniya (Undergrad)' },
             { value: '10+ Projects', label: 'GitHub Repositories' },
-            { value: 'Peradeniya Central', label: 'Secondary Education' },
-            { value: 'Sarasavi Uyana', label: 'Primary Education' },
+            { value: '10 Certifications', label: 'AWS, React, Node, Python' },
           ].map((stat, i) => (
             <div key={i} className="border-l-2 border-[#0066FF]/30 pl-4">
               <p className="text-lg lg:text-xl font-black text-[#0A0A0A] tracking-tight">{stat.value}</p>
