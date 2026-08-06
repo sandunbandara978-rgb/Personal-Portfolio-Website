@@ -5,25 +5,25 @@ export default function DarkStripBanner() {
     <section className="bg-[#0A0A0A] text-white py-12 border-y border-white/10 relative overflow-hidden">
       {/* Glow Effects */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-32 bg-[#0066FF]/20 blur-3xl pointer-events-none rounded-full" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-32 bg-purple-500/15 blur-3xl pointer-events-none rounded-full" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-32 bg-emerald-500/15 blur-3xl pointer-events-none rounded-full" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12 z-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0066FF]">University of Vavuniya</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">Available for Opportunities</span>
           </div>
           <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
-            Driven by curiosity. Focused on engineering high-impact software.
+            Actively seeking Software Engineering Internships & Full-Time Jobs.
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {[
-            { label: 'BICT (Hons)', highlight: true },
-            { label: '10+ Projects' },
-            { label: '10 Certifications' },
-            { label: 'Open for Hire' },
+            { label: 'Open for Internships', highlight: true },
+            { label: 'Full-Time Roles', highlight: true },
+            { label: 'BICT (Hons)', highlight: false },
+            { label: '10+ Projects', highlight: false },
           ].map((pill, i) => (
             <motion.span
               key={pill.label}
